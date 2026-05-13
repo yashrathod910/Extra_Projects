@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Timer</title>
+     <style>
+          body {
+               font-family: Arial, sans-serif;
+               background-color: #3c4156;
+               display: flex;
+               justify-content: center;
+               margin: 150px 0;
+          }
+
+          .container {
+               display: flex;
+               align-items: center;
+               flex-direction: column;
+               border-radius: 10px;
+               width: 300px;
+               min-height: 425px;
+               text-align: center;
+               background-color: #21222d;
+          }
+
+          .showTime {
+               height: 115px;
+               color: #f9608c;
+               font-size: 50px;
+               margin-top: 5px;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+          }
+
+          .featureBtns {
+               display: flex;
+               flex-wrap: wrap;
+               margin: 5px 10px;
+          }
+
+          .btn {
+               width: 120px;
+               margin: 7px 10px;
+               padding: 5px 0px;
+               border-radius: 15px;
+               background-color: #ffffff;
+               color: black;
+               font-size: 18px;
+               border: none;
+          }
+
+          .btn:hover {
+               background-color: #27282e;
+               cursor: pointer;
+               color: #f9608c;
+               outline: 2px solid #f9608c;
+               transition: all 0.2s ease-in-out;
+          }
+
+          .pauseValues {
+               min-height: 160px;
+               width: 150px;
+               color: #f9608c;
+               font-size: 15px;
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+          }
+
+          .pauseValues p {
+               padding: 7px;
+               margin: 0;
+          }
+     </style>
+</head>
+
+<body>
+     <div class="container">
+          <div class="showTime">00:00:00</div>
+          <div class="featureBtns">
+               <button class="btn" id="start">Start</button>
+               <button class="btn" id="reset">Reset</button>
+               <button class="btn" id="stop">Stop</button>
+               <button class="btn" id="get-time">Get time</button>
+               <button class="btn" id="clear-time">Clear time</button>
+          </div>
+          <div class="pauseValues">
+
+          </div>
+     </div>
+     <script>
+          time = document.querySelector('.showTime');
+          pauses = document.querySelector('.pauseValues');
+
+          let minutes = "00";
+          let seconds = "00";
+          let hunredthOfSec = "00"
+          let startId;
+
+          StopTimer = () => {
+               clearInterval(startId)
+          }
+
+          resetTimer = () => {
+               clearInterval(startId)
+               minutes = "00";
+               seconds = "00";
+               hunredthOfSec = "00"
+               time.innerHTML = `${minutes}:${seconds}:${hunredthOfSec}`
+          }
+
+          getTimer = () => {
+               pauseElem = document.createElement("p")
+               pauseElem.innerText = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}:${String(hunredthOfSec).padStart(2, "0")}`
+               pauses.append(pauseElem)
+          }
+
+          clearTimer = () => {
+               pauses.innerHTML = ""
+          }
+
+          startTimer = () => {
+               startId = setInterval(() => {
+                    hunredthOfSec++
+                    if (hunredthOfSec === 100) {
+                         seconds++
+                         hunredthOfSec = 0
+                         if (seconds === 60) {
+                              minutes++
+                              hunredthOfSec = 0
+                              seconds = 0
+                              if (minutes === 60) {
+                                   resetTimer()
+                              }
+                         }
+                    }
+                    time.innerHTML = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}:${String(hunredthOfSec).padStart(2, "0")}`
+               }, 10)
+          }
+
+          //start
+          document.getElementById('start').addEventListener("click", startTimer);
+
+          // //Stop
+          document.getElementById('stop').addEventListener("click", StopTimer);
+
+          //reset
+          document.getElementById('reset').addEventListener("click", resetTimer);
+
+          // //Get-time
+          document.getElementById('get-time').addEventListener("click", getTimer);
+
+          // //clear-time
+          document.getElementById('clear-time').addEventListener("click", clearTimer);
+     </script>
+</body>
+
+</html>

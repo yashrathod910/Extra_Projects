@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>gradient Background Site</title>
+     <style>
+          body {
+               font-family: Arial, sans-serif;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 90vh;
+               background-image: linear-gradient(to right, #c1eb50, #d238aa);
+          }
+
+          section {
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+          }
+
+          .btns {
+               margin-bottom: 20px;
+          }
+
+          .btn {
+               padding: 10px 20px;
+               margin: 5px;
+               border: none;
+               border-radius: 20px;
+               color: white;
+               cursor: pointer;
+          }
+
+          .btn1 {
+               background-color: #051937;
+          }
+
+          .btn2 {
+               background-color: #008793;
+          }
+
+          h3 {
+               margin-top: 20px;
+               color: white;
+          }
+
+          .code {
+               color: white;
+               width: 55%;
+               padding: 20px;
+               border-radius: 5px;
+               font-family: monospace;
+               font-size: 16px;
+               line-height: 27px;
+               border-left: 3px solid #ffffff;
+               backdrop-filter: blur(8px);
+               background: rgba(255, 255, 255, 0.25);
+          }
+     </style>
+</head>
+
+<body>
+     <section>
+          <div class="btns">
+               <button class="btn btn1">#c1eb50</button>
+               <button class="btn btn2">#d238aa</button>
+          </div>
+          <h3>Click below to copy code</h3>
+          <div class="code">
+               background-image: linear-gradient(to right, #c1eb50, #d238aa);
+          </div>
+     </section>
+     <script>
+          let btn1 = document.querySelector(".btn1")
+          let btn2 = document.querySelector(".btn2")
+          let copyCode = document.querySelector(".code")
+          let rgb1 = "#c1eb50";
+          let rgb2 = "#d238aa";
+
+          const getHexa = () => {
+               let myHexa = "0123456789abcdef"
+               let randomColor = "#"
+               for (let i = 0; i < 6; i++) {
+                    randomColor += myHexa[Math.floor(Math.random() * 16)]
+               }
+               return randomColor
+          }
+
+          const handleBtn1 = () => {
+               rgb1 = getHexa()
+               console.log(rgb1);
+               document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`
+               btn1.textContent = rgb1
+               copyCode.innerHTML = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2});`
+          }
+
+          const handleBtn2 = () => {
+               rgb2 = getHexa()
+               console.log(rgb2);
+               document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2} )`
+               btn2.textContent = rgb2
+               copyCode.innerHTML = `background-image: linear-gradient(to right, ${rgb1}, ${rgb2});`
+          }
+
+
+          btn1.addEventListener("click", handleBtn1)
+          btn2.addEventListener("click", handleBtn2)
+          copyCode.addEventListener("click", () => {
+               navigator.clipboard.writeText(copyCode.textContent)
+               alert(`Text copied : ${copyCode.textContent}`)
+          })
+
+     </script>
+</body>
+
+</html>

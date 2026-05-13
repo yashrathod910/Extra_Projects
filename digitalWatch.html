@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Digital Watch</title>
+     <style>
+          body {
+               font-family: 'Digital-7', 'Courier New', Courier, monospace;
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+               height: 90vh;
+               background-color: rgb(50, 48, 48);
+          }
+
+          .container {
+               border: 5px solid #5e5151;
+               width: 400px;
+               height: 100px;
+               background-color: #000;
+               border-radius: 15px;
+               /* position: relative; */
+               display: flex;
+               align-items: center;
+               justify-content: center;
+          }
+
+          .display {
+               font-size: 45px;
+               color: #ffffff;
+               letter-spacing: 5px;
+          }
+
+          .stand-p1 {
+               width: 100px;
+               height: 6px;
+               border-radius: 20px;
+               background-color: rosybrown;
+          }
+
+          .stand-p2 {
+               width: 225px;
+               height: 10px;
+               border-radius: 10px 10px 0px 0px;
+               background-color: rgb(188, 119, 119);
+          }
+
+          #displayTime {
+               /* font-weight: bold; */
+               font-family: 'Digital-7', 'Courier New', Courier, monospace;
+               color: #ff0000;
+               text-shadow: 0 0 8px #ff0000;
+          }
+     </style>
+</head>
+
+<body>
+     <div class="container">
+          <div class="display">
+               <p id="displayTime"></p>
+          </div>
+     </div>
+     <div class="stand-p1"></div>
+     <div class="stand-p2"></div>
+     <script>
+          currentTime = () => {
+               let curDate = new Date().toLocaleTimeString();
+               console.log(curDate);
+               let curTime = document.getElementById("displayTime").innerText = curDate
+          }
+          currentTime()
+
+          setInterval(currentTime, 1000);
+
+          // function playBellSound() {
+          //      const audio = new Audio('https://cdn.pixabay.com/audio/2022/07/26/audio_124b7e4e7e.mp3');
+          //      audio.play();
+          // }
+
+          // let lastHour = null;
+
+          // function checkHourChange() {
+          //      const now = new Date();
+          //      const minutes = now.getMinutes();
+          //      const seconds = now.getSeconds();
+          //      const hour = now.getHours();
+
+          //      if (minutes === 0 && seconds === 0 && hour !== lastHour) {
+          //           playBellSound();
+          //           lastHour = hour;
+          //      }
+          // }
+
+          // setInterval(checkHourChange, 1000);
+     </script>
+</body>
+
+</html>

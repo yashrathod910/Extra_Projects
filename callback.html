@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+</head>
+
+<body>
+     <h1>Yashpal</h1>
+     <script>
+          //Call stack
+          // function hello() {
+          //      console.log("Entered in hello function");
+          // }
+          // function demo() {
+          //      console.log("Entered in demo function");
+          //      hello();
+          // }
+          // console.log("Calling demo function");
+          // demo();
+          // console.log("Done!");
+
+          //Vissulizing call stack
+          // function one() {
+          //      return 1;
+          // }
+          // function two() {
+          //      return one() + one();
+          // }
+          // function three() {
+          //      result = two() + one();
+          //      console.log(result);
+          // }
+          // three();
+
+          //Callback Hell
+
+          // h1 = document.querySelector("h1")
+          // function changeColor(color,delay) {
+          //      setTimeout(() => {
+          //           h1.style.color = color
+          //      }, delay);
+          // }
+          // changeColor("red",1000)
+          // changeColor("orange",2000)
+          // changeColor("green",3000)
+
+          // function changeColor(color, delay, nextChangeColor) {
+          //      setTimeout(() => {
+          //           h1.style.color = color
+          //           if (nextChangeColor) nextChangeColor();
+          //      }, delay);
+          // }
+
+          // changeColor("red", 1000, () => {
+          //      changeColor("orange", 1000, () => {
+          //           changeColor("green", 1000, () => {
+          //                changeColor("blue", 1000)
+          //           })
+          //      })
+          // })
+
+          // function saveToDb(data, success, failure) {
+          //      let internetSpeed = Math.floor(Math.random() * 10) + 1;
+          //      if (internetSpeed > 4) {
+          //           success();
+          //      } else {
+          //           failure();
+          //      }
+          // }
+
+          // saveToDb("Yashpal",
+          //      () => {
+          //           console.log("Success : your data was saved");
+          //           saveToDb("Manav",
+          //                () => {
+          //                     console.log("Success2 : your data was saved");
+          //                     saveToDb("Het",
+          //                          () => {
+          //                               console.log("Success3 : your data was saved");
+          //                          },
+          //                          () => {
+          //                               console.log("Failure3 : Weak connection, data not saved");
+          //                          })
+          //                },
+          //                () => {
+          //                     console.log("Failure2 : Weak connection, data not saved");
+          //                })
+          //      },
+          //      () => {
+          //           console.log("Failure : Weak connection, data not saved");
+          //      })
+
+          //Promises
+          // function saveToDb(data) {
+          //      let internetSpeed = Math.floor(Math.random() * 10) + 1;
+          //      return new Promise((resolve, reject) => {
+          //           if (internetSpeed > 4) {
+          //                resolve("Success : your data was saved");
+          //           } else {
+          //                reject("Failure : Weak connection, data not saved");
+          //           }
+          //      })
+          // }
+
+          //then and catch
+          // saveToDb("Yashpal")
+          //      .then(() => {
+          //           console.log("Data1 was saved");
+          //      })
+          //      .catch(() => {
+          //           console.log("Promise was rejected");
+          //      });
+
+          //Promises chaining (by double catch -its not a good practice)
+          // saveToDb("Yashpal")
+          //      .then(() => {
+          //           console.log("Data1 was saved");
+          //           saveToDb("Manav")
+          //                .then(() => {
+          //                     console.log("Data2 was saved");
+          //                })
+          //                .catch(() => {
+          //                     console.log("Data2 was not saved");
+          //                });
+          //      })
+          //      .catch(() => {
+          //           console.log("Promise was rejected");
+          //      });
+
+          //Promises chaining (by single catch)
+          // saveToDb("Yashpal")
+          //      .then((result) => {
+          //           console.log("Data1 was saved");
+          //           console.log("Result of promise:-", result);
+          //           return saveToDb("Manav")
+          //      })
+          //      .then((result) => {
+          //           console.log("Data2 was saved");
+          //           console.log("Result of promise:-", result);
+          //           return saveToDb("Het")
+          //      })
+          //      .then((result) => {
+          //           console.log("Data3 was saved");
+          //           console.log("Result of promise:-", result);
+          //      })
+          //      .catch((error) => {
+          //           console.log("Promise was rejected");
+          //           console.log("error of promise:-", error);
+          //      });
+
+
+
+          h1 = document.querySelector("h1")
+
+          function changeColor(color, delay) {
+               return new Promise((resolve, reject) => {
+                    let randomNumber = Math.floor(Math.random() * 10) + 1;
+                    if (randomNumber > 4) {
+                         setTimeout(() => {
+                              h1.style.color = color;
+                              resolve("Color changed to " + color);
+                         }, delay);
+                    } else {
+                         reject("Failed to change color to " + color);
+                    }
+               })
+          }
+
+          // changeColor("red")
+          //      .then(() => {
+          //           console.log("Color1 changed!");
+          //           return changeColor("orange", 1000)
+          //      })
+          //      .then(() => {
+          //           console.log("Color2 changed!");
+          //           return changeColor("green", 1000)
+          //      })
+          //      .then(() => {
+          //           console.log("Color3 changed!");
+          //           return changeColor("blue", 1000)
+          //      })
+          //      .then(() => {
+          //           console.log("Color4 changed!");
+          //           return changeColor("purple", 1000)
+          //      })
+          //      .then(() => {
+          //           console.log("Color5 changed!");
+          //      })
+          //      .catch((error) => {
+          //           console.log("Color not changed!");
+          //      });
+
+          changeColor("red")
+               .then((result) => {
+                    console.log(result);
+                    return changeColor("orange", 1000)
+               })
+               .then((result) => {
+                    console.log(result);
+                    return changeColor("green", 1000)
+               })
+               .then((result) => {
+                    console.log(result);
+                    return changeColor("blue", 1000)
+               })
+               .then((result) => {
+                    console.log(result);
+                    return changeColor("purple", 1000)
+               })
+               .then((result) => {
+                    console.log(result);
+               })
+               .catch((error) => {
+                    console.log(error);
+               });
+     </script>
+</body>
+
+</html>

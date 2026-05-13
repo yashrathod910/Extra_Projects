@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Simple To Do App</title>
+</head>
+<body>
+     <h1>Simple To Do App</h1>
+     <input type="text" name="" id="inputField">
+     <button class="btn">Add</button>
+     <div class="todoListElems">
+          <!-- <div id="todoFirst"></div> -->
+     </div>
+     <script>
+          let inputElem = document.getElementById("inputField")
+          let clickBtn = document.querySelector(".btn")
+          // let todoFirst = document.getElementById("todoFirst")
+          let todoElems = document.querySelector(".todoListElems")
+
+          const addElem = () => {
+               console.log(inputElem.value);
+               // todoFirst.textContent = inputElem.value
+               let pElem = document.createElement("p")
+               pElem.textContent = inputElem.value
+               // console.log(pElem);
+               todoElems.append(pElem)
+
+               inputElem.value = ''
+          }
+          
+     </script>
+</body>
+</html>

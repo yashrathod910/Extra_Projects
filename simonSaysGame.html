@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Simon Says Game</title>
+     <style>
+          * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+          }
+
+          body {
+               display: flex;
+               flex-direction: column;
+               align-items: center;
+               justify-content: center;
+               font-family: Arial, sans-serif;
+          }
+
+          h1 {
+               margin: 20px;
+          }
+
+          h2 {
+               margin: 30px;
+               color: red;
+          }
+
+          h3 {
+               font-size: 17px;
+               text-align: center;
+               line-height: 25px;
+          }
+
+          .btn-container {
+               /* border: 1px solid black; */
+               display: grid;
+               grid-template-columns: repeat(2, 150px);
+               grid-template-rows: repeat(2, 150px);
+
+               /*width: 350px;
+               display: flex;
+               flex-wrap: wrap;
+               justify-content: center; */
+
+               gap: 20px;
+               margin-top: 40px;
+          }
+
+          .btn {
+               border: 5px groove black;
+               border-radius: 20px;
+               width: 150px;
+               height: 150px;
+          }
+
+          .btn:active {
+               transform: scale(0.95);
+               box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+          }
+
+          /* .btn:nth-child(1){
+               background-color: red;
+          }
+          .btn:nth-child(2){
+               background-color: blue;
+          }
+          .btn:nth-child(3){
+               background-color: green;
+          }
+          .btn:nth-child(4){
+               background-color: yellow;
+          } */
+          #red {
+               background-color: red;
+          }
+
+          #green {
+               background-color: green;
+          }
+
+          #blue {
+               background-color: blue;
+          }
+
+          #yellow {
+               background-color: yellow;
+          }
+
+          .flash {
+               background-color: white !important;
+          }
+
+          .userFlash {
+               background-color: black !important;
+          }
+     </style>
+</head>
+
+<body>
+     <h1>Simon Says Game</h1>
+     <h3>Press any key to start the game</h3>
+
+     <div class="btn-container">
+          <div id="red" class="btn" type="button"></div>
+          <div id="green" class="btn" type="button"></div>
+          <div id="blue" class="btn" type="button"></div>
+          <div id="yellow" class="btn" type="button"></div>
+     </div>
+     <h2>High Score: 0</h2>
+     <script>
+          let gameSequence = [];
+          let userSequence = [];
+          let level = 0;
+          let start = false;
+          let isClicable = false;
+          let score = 0;
+          let highScore = [];
+          let h2 = document.querySelector("h2");
+          let h3 = document.querySelector("h3");
+          let allBtns = document.querySelectorAll(".btn")
+
+          function flashBtn(button) {
+               button.classList.add("flash")
+               console.log(button);
+               // button.style.backgroundColor = "white";
+               setTimeout(() => {
+                    button.classList.remove("flash")
+                    // button.style.backgroundColor = "";
+               }, 250);
+          }
+          function userFlash(button) {
+               button.classList.add("userFlash")
+               console.log(button);
+               setTimeout(() => {
+                    button.classList.remove("userFlash")
+               }, 250);
+          }
+          function randomNum() {
+               btnsArr = ["red", "green", "blue", "yellow"]
+               let randColor = btnsArr[Math.floor(Math.random() * 4)];
+               console.log(randColor);
+               gameSequence.push(randColor)
+               console.log("gameSequence:", gameSequence);
+               return randColor;
+          }
+          function levelUp() {
+               userSequence = [];
+               level++;
+               h3.textContent = `Level ${level}`;
+               let btn = document.querySelector(`#${randomNum()}`);
+               flashBtn(btn);
+               isClicable = true
+          }
+          function resetGame() {
+               level = 0;
+               score = 0;
+               gameSequence = []
+               userSequence = []
+               start = false
+               h3.style.color = "black";
+          }
+          function checkAns(inx) {
+               isClicable = true
+               if (gameSequence[inx] === userSequence[inx]) {
+                    if (gameSequence.length == userSequence.length) {
+                         console.log("same value");
+                         setTimeout(levelUp, 500);
+                         score++;
+                    }
+               } else {
+                    h3.innerHTML = `Game over! Your score is <b>${score}.</b> <br>Press any key to restart the game`;
+                    if (level !== 0) {
+                         h3.style.color = "red";
+                    }
+                    document.querySelector("body").style.backgroundColor = "red"
+                    setTimeout(() => {
+                         document.querySelector("body").style.backgroundColor = "white"
+                    }, 150);
+
+                    highScore.push(score)
+                    let maxHighScore = Math.max(...highScore)
+                    console.log(maxHighScore);
+                    h2.textContent = `High Score: ${maxHighScore}`;
+                    isClicable = false
+               }
+          }
+          function btnPress() {
+               if (isClicable) {
+                    userFlash(this);
+                    userColor = this.getAttribute("id")
+                    console.log(userColor);
+                    userSequence.push(userColor)
+                    console.log("userSequence: ", userSequence);
+                    checkAns(userSequence.length - 1);
+               } else {
+                    return
+               }
+          }
+
+          //--- Event Listners ---
+          document.addEventListener("keypress", function () {
+               resetGame();
+               if (!start) {
+                    start = true;
+                    levelUp();
+               }
+          });
+          // let Btn = document.querySelector(".btn");
+          // Btn.addEventListener("click", btnPress)
+          for (const btn of allBtns) {
+               btn.addEventListener("click", btnPress)
+          }
+     </script>
+</body>
+
+</html>

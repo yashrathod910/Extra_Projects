@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Periodic Tabble</title>
+     <style>
+          * {
+               padding: 0;
+               margin: 0;
+               box-sizing: border-box;
+               background-color: black;
+               color: white;
+               font-family: monospace;
+          }
+
+          body {
+               display: flex;
+               flex-direction: column;
+               justify-content: center;
+               align-items: center;
+          }
+
+          h1 {
+               height: 170px;
+               font-size: 60px;
+               display: grid;
+               place-items: center;
+               color: rgb(172, 34, 85);
+          }
+
+          .mainBody {
+               display: flex;
+               gap: 25px;
+               flex-wrap: wrap;
+               justify-content: center;
+               margin: 65px;
+               margin-top: 0px;
+          }
+
+          .element {
+               border: 1.5px solid grey;
+               border-radius: 10px;
+               height: 80px;
+               width: 80px;
+               display: grid;
+               place-items: center;
+          }
+
+          .element:hover {
+               background-color: rgb(172, 34, 85);
+               transition: background 0.15s ease-in-out;
+          }
+     </style>
+</head>
+
+<body>
+     <h1>Periodic Table</h1>
+     <section class="mainBody">
+
+     </section>
+     <script>
+
+          const creatPeriodicElem = (atomicNumber, symbol, Name) => {
+               let element = document.createElement("div")
+               element.classList.add("element")
+               element.innerText = symbol
+               element.setAttribute("data-atomic_number", atomicNumber)
+               element.setAttribute("data-name", Name)
+               return element
+          }
+
+          const elementHandler = (e) => {
+               if (e.target.classList.contains("element")) {
+                    const atomicNum = e.target.getAttribute("data-atomic_number")
+                    const name = e.target.getAttribute("data-name")
+                    alert(`Atomic Number: ${atomicNum}\nName: ${name}`)
+               }
+          }
+
+          function InitializePeriodicTable() {
+               let mainBody = document.querySelector(".mainBody")
+               for (let i = 1; i <= 50; i++) {
+                    let element = creatPeriodicElem(i, `Elem${i}`, `Element ${i}`)
+                    mainBody.append(element)
+               }
+               mainBody.addEventListener("click", elementHandler)
+          }
+
+          InitializePeriodicTable();
+     </script>
+</body>
+
+</html>
